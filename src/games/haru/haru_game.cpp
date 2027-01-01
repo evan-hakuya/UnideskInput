@@ -42,6 +42,7 @@ void HaruGame::InitializeInput() {
   InputConfiguration configuration;
   configuration.enable_legacy_input = true;
   configuration.resolution_may_change = true;
+  configuration.base_scroll_sensitivity = 0.1f;
   InputManager::GetInstance().Initialize(il2cpp_, configuration);
 }
 
