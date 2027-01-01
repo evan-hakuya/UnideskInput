@@ -36,6 +36,10 @@ mouse control. The key tips only show while it is on.
 button held down. Press the camera control key listed in the in-game key
 settings during a battle to switch to free look. The game remembers the choice.
 
+**Share a mouse from another computer**: set the keyboard and mouse sources to
+AppKit in the plugin settings. The plugin keeps the cursor inside the window
+while the game hides it.
+
 **Window buttons**: with PlayCover's "Hide title bar" option on, the plugin hides
 the traffic lights, which would otherwise cover the top left corner of the game.
 Use the menu bar or the `Control` + `Command` + `F` shortcut instead, or turn

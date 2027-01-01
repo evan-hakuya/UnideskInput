@@ -23,6 +23,7 @@ class Cursor {
   static void SetLockState(CursorLockMode mode);
   static void ForceShowCursor();
   static void CancelForceShowCursor();
+  static void KeepLockedCursorInWindow();
 
  private:
   static void SetupInternalCallHooks();

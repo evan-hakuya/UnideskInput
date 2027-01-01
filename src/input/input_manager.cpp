@@ -70,6 +70,10 @@ void InputManager::AddInputHandler(std::unique_ptr<InputHandler> handler) {
 }
 
 void InputManager::Tick() {
+  // Only the AppKit source receives the moves of mouse sharing apps.
+  if (PluginSettingsStore::GetInstance().Get().mouse_source == MouseSource::AppKit) {
+    Cursor::KeepLockedCursorInWindow();
+  }
   for (auto& handler : input_handlers_) {
     handler->Tick();
   }

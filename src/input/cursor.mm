@@ -66,12 +66,14 @@ void HideSystemCursor() {
   }
 }
 
-void WarpCursorIfOutsideWindow() {
+// |margin| is the share of the window size that counts as outside on each side.
+void WarpCursorIfOutsideWindow(CGFloat margin = 0) {
   NSObject* application = [objc_getClass("NSApplication") valueForKey:@"sharedApplication"];
   NSArray* windows = (NSArray*)[application valueForKey:@"windows"];
   NSObject* window = windows.firstObject;
   CGRect window_frame = ((CGRect (*)(id, SEL))objc_msgSend)(window, @selector(frame));
-  CGRect window_bounds = CGRectMake(0, 0, window_frame.size.width, window_frame.size.height);
+  CGRect window_bounds = CGRectInset(CGRectMake(0, 0, window_frame.size.width, window_frame.size.height),
+      window_frame.size.width * margin, window_frame.size.height * margin);
 
   CGPoint mouse_location = ((CGPoint (*)(id, SEL))objc_msgSend)(window, sel_getUid("mouseLocationOutsideOfEventStream"));
 
@@ -266,6 +268,14 @@ void Cursor::CancelForceShowCursor() {
   force_show_cursor_ = false;
   ApplyCursorLockState(lock_state_);
   ApplyCursorVisibility(is_visible_);
+}
+
+// Mouse sharing apps post moves that still push a locked cursor, so it would
+// leave the window and jump to the other computer at the edge of the screen.
+void Cursor::KeepLockedCursorInWindow() {
+  if (lock_state_ == CursorLockMode::Locked && !force_show_cursor_ && PlatformUtils::IsMac()) {
+    WarpCursorIfOutsideWindow(0.25);
+  }
 }
 
 }  // namespace unideskinput
