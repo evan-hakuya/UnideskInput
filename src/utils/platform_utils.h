@@ -24,6 +24,7 @@ class PlatformUtils {
   static UIView* GetUnityView();
   static bool IsUnityViewInUIWindow();
   static void AddWindowFocusMonitor(std::function<void(bool)> callback);
+  static void HideOverlappingWindowButtons();
   static std::vector<int> SearchBytesInFile(const char* path, const std::vector<std::vector<uint8_t>>& patterns);
   static void StartTick(std::function<void()> func);
 };

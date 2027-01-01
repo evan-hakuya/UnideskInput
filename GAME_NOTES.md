@@ -27,6 +27,20 @@ your Downloads folder, then run:
 sh ~/Downloads/nikke_playcover_patch.sh
 ```
 
+## Punishing: Gray Raven (CN)
+
+**Enable the plugin**: open the in-game settings and turn on the keyboard and
+mouse control. The key tips only show while it is on.
+
+**Move the camera with the mouse**: the game defaults to dragging with a mouse
+button held down. Press the camera control key listed in the in-game key
+settings during a battle to switch to free look. The game remembers the choice.
+
+**Window buttons**: with PlayCover's "Hide title bar" option on, the plugin hides
+the traffic lights, which would otherwise cover the top left corner of the game.
+Use the menu bar or the `Control` + `Command` + `F` shortcut instead, or turn
+the option off to get the title bar back.
+
 ## Zenless Zone Zero
 
 **Fix the viewport not filling the window**:

@@ -30,6 +30,7 @@ Press `Command` + `,` to open the plugin settings.
 | Honkai: Star Rail | — |
 | Lumin: Echo of Spacetime | [View](GAME_NOTES.md#lumin-echo-of-spacetime) |
 | NIKKE | [View](GAME_NOTES.md#nikke) |
+| Punishing: Gray Raven (CN) | [View](GAME_NOTES.md#punishing-gray-raven-cn) |
 | Zenless Zone Zero | [View](GAME_NOTES.md#zenless-zone-zero) |
 
 Extra steps and known issues for each game are documented in

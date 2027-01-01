@@ -6,6 +6,7 @@
 #include "games/endfield/endfield_game.h"
 #include "games/game.h"
 #include "games/genshin/genshin_game.h"
+#include "games/haru/haru_game.h"
 #include "games/lumin/lumin_game.h"
 #include "games/nikke/nikke_game.h"
 #include "games/star_rail/star_rail_game.h"
@@ -45,6 +46,8 @@ std::unique_ptr<Game> GameRegistry::CreateCurrentGame() {
     game = std::make_unique<LuminGame>();
   } else if (AzurPromiliaGame::MatchesBundleId(id)) {
     game = std::make_unique<AzurPromiliaGame>();
+  } else if (HaruGame::MatchesBundleId(id)) {
+    game = std::make_unique<HaruGame>();
   } else {
     game = std::make_unique<DefaultGame>();
   }

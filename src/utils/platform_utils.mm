@@ -170,6 +170,45 @@ void PlatformUtils::AddWindowFocusMonitor(std::function<void(bool)> callback) {
                   }];
 }
 
+static void UpdateWindowButtons(id window, bool entering_full_screen) {
+  constexpr NSUInteger kFullScreen = 1 << 14;
+  constexpr NSUInteger kFullSizeContentView = 1 << 15;
+
+  const NSUInteger style = ((NSUInteger (*)(id, SEL))objc_msgSend)(window, sel_getUid("styleMask"));
+  const bool full_screen = entering_full_screen || (style & kFullScreen) != 0;
+  const BOOL hidden = !full_screen && (style & kFullSizeContentView) != 0;
+  // Close, miniaturize, zoom
+  for (NSUInteger type = 0; type < 3; type++) {
+    id button = ((id (*)(id, SEL, NSUInteger))objc_msgSend)(window, sel_getUid("standardWindowButton:"), type);
+    ((void (*)(id, SEL, BOOL))objc_msgSend)(button, sel_getUid("setHidden:"), hidden);
+  }
+}
+
+// PlayCover's "hide title bar" option extends the game below the traffic
+// lights, so they cover the buttons in the top left corner of the game.
+void PlatformUtils::HideOverlappingWindowButtons() {
+  if (!IsMac()) {
+    return;
+  }
+
+  for (NSString* name in @[
+         @"NSWindowDidBecomeKeyNotification",
+         @"NSWindowWillEnterFullScreenNotification",
+         @"NSWindowDidExitFullScreenNotification",
+       ]) {
+    const bool entering = [name isEqualToString:@"NSWindowWillEnterFullScreenNotification"];
+    [[NSNotificationCenter defaultCenter] addObserverForName:name
+                                                      object:nil
+                                                       queue:NSOperationQueue.mainQueue
+                                                  usingBlock:^(NSNotification* note) {
+                                                    if (note.object == FindMainWindow()) {
+                                                      UpdateWindowButtons(note.object, entering);
+                                                    }
+                                                  }];
+  }
+  UpdateWindowButtons(FindMainWindow(), false);
+}
+
 void* PlatformUtils::GetObjectiveCMethodPointer(const char* klass,
     const char* selector) {
   Class cls = objc_getClass(klass);
