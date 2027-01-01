@@ -68,9 +68,11 @@ void HaruGame::HookApplicationAwake() {
       reinterpret_cast<void*>(&ApplicationAwakeOriginal));
 }
 
-// The key tips and the PC buttons ship with the iOS build, but they stay hidden
-// outside of the PC mode. Do not enable the PC mode globally: the Lua scripts
-// also use it to pick the server list of the PC channel, which breaks the login.
+// The key tips ship with the iOS build, but they stay hidden outside of the PC
+// mode. Do not enable the PC mode globally: the Lua scripts also use it to pick
+// the server list of the PC channel, which breaks the login. Leave XUiPcControl
+// alone too: it hides the touch icon of a button, so the button turns invisible
+// whenever its key tip is not shown.
 void HaruGame::SetupKeyTips() {
   struct Caller {
     const char* name_space;
@@ -79,8 +81,6 @@ void HaruGame::SetupKeyTips() {
     int parameter_count;
   };
   constexpr Caller kCallers[] = {
-      {"XUiPc", "XUiPcControl", "OnEnable", 0},
-      {"XUiPc", "XUiPcControl", "RefreshByCurrentMode", 0},
       {"XUiPc", "XUiPcCustomKey", "Refresh", 0},
       {"StatusSyncFight", "XInputKeyboard", "ApplyMouseVisibility", 0},
       {"StatusSyncFight", "XInputKeyboard", "OnSwitchCameraCtrl", 1},
@@ -115,6 +115,13 @@ void HaruGame::SetupKeyTips() {
       LogError((std::string("haru: cannot find the PC mode query in ") +
           caller.klass + "." + caller.method).c_str());
     }
+  }
+
+  // Compiled to "return false" on iOS. Follow the keyboard setting instead.
+  void* is_tip_active = il2cpp_->FindMethod(kGameAssembly, "", "XInputManager", "GetKeyCodeTipActive", 2);
+  void* is_keyboard_shown = il2cpp_->FindMethod(kGameAssembly, "XUiPc", "XUiButtonContainerHelper", "IsShowKeyboardKeyCode", 0);
+  if (is_tip_active != nullptr && is_keyboard_shown != nullptr) {
+    AssembleUtils::Redirect(is_tip_active, is_keyboard_shown);
   }
 }
 
